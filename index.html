@@ -468,6 +468,9 @@
 
   <script>
     (() => {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) window.scrollTo(0, 0);
+
       const el = document.querySelector('.zr');
       el.classList.add('zr-js');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
