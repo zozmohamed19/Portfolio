@@ -76,6 +76,7 @@
       font-size: clamp(56px, 11vw, 120px); line-height: 1; letter-spacing: .02em; box-shadow: 0 0 60px rgba(224,38,47,.35);
     }
     .zr-lead { max-width: 52ch; font-size: 15px; color: rgba(242,240,239,.78); }
+    .zr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
     .zr-link {
       display: inline-flex; align-items: center; min-height: 44px;
       font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--zr-red-2);
@@ -84,6 +85,8 @@
     }
     .zr-link::before { content: "> "; margin-right: 4px; }
     .zr-link:hover { letter-spacing: .18em; color: #fff; }
+    .zr-link-alt { color: #93b4ff; border-bottom-color: rgba(147,180,255,.4); }
+    .zr-link-alt:hover { color: #fff; }
 
     .zr-portrait { grid-area: portrait; justify-self: center; display: grid; gap: 14px; justify-items: center; width: min(100%, 360px); }
     .zr-portrait-frame { position: relative; width: 100%; aspect-ratio: 4 / 4.6; overflow: hidden; background: radial-gradient(circle at 50% 35%, #2a0d10, #0b0405 70%); border: 1px solid var(--zr-line); transform: translate3d(calc(var(--zr-mx, 0) * 10px), calc(var(--zr-my, 0) * 10px), 0); transition: transform .2s linear; }
@@ -140,30 +143,36 @@
     .zr-contact { padding-bottom: 40px; }
     .zr-mail { display: inline-block; padding: 6px 0; font-size: clamp(18px, 4.6vw, 44px); font-weight: 700; letter-spacing: -.02em; word-break: break-all; border-bottom: 2px solid var(--zr-red); transition: color .25s; }
     .zr-mail:hover { color: var(--zr-red-2); }
-    .zr-foot { padding: 24px clamp(18px, 4vw, 48px) 36px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,240,239,.4); border-top: 1px solid var(--zr-line); margin: 30px clamp(18px, 4vw, 48px) 0; padding-left: 0; }
+    .zr-social-row { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+    .zr-foot { padding: 24px clamp(18px, 4vw, 48px) 36px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,240,239,.45); border-top: 1px solid var(--zr-line); margin: 30px clamp(18px, 4vw, 48px) 0; padding-left: 0; }
 
-    /* certificate modal */
+    /* certificate modal - fits entire image cleanly without internal scroll */
     .zr-modal {
       position: fixed; inset: 0; z-index: 100; display: none; place-items: center;
-      padding: 12px; background: rgba(5,5,5,.92); backdrop-filter: blur(8px);
-      overflow-x: hidden;
+      padding: 16px; background: rgba(5,5,5,.92); backdrop-filter: blur(8px);
+      overflow: hidden;
     }
     .zr-modal.is-open { display: grid; animation: zr-modal-in .25s ease-out both; }
     .zr-modal-box {
-      position: relative; width: calc(100vw - 24px); max-width: 900px; max-height: 92vh;
+      position: relative; width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px);
       background: #0d0d0d; border: 1px solid rgba(255,59,69,.5);
       padding: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.85);
-      display: grid; gap: 10px; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
     }
-    .zr-modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 0; }
+    .zr-modal-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-width: 0; width: 100%; }
     .zr-modal-title { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(242,240,239,.85); line-height: 1.4; min-width: 0; overflow-wrap: break-word; }
     .zr-modal-close {
       background: var(--zr-red); color: #fff; border: 0; padding: 10px 12px; min-height: 44px; flex-shrink: 0;
       font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
     }
     .zr-modal-close:hover, .zr-modal-close:focus-visible { background: var(--zr-red-2); outline: 2px solid #fff; outline-offset: 2px; }
-    .zr-modal-scroll { overflow: auto; max-height: 78vh; -webkit-overflow-scrolling: touch; background: #141414; width: 100%; }
-    .zr-modal-img { width: 100%; max-width: 100%; height: auto; display: block; }
+    .zr-modal-frame { display: flex; align-items: center; justify-content: center; background: #141414; overflow: hidden; }
+    .zr-modal-img {
+      display: block; width: auto; height: auto;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100dvh - 104px);
+      object-fit: contain;
+    }
     @keyframes zr-modal-in { from { opacity: 0; } to { opacity: 1; } }
 
     /* motion */
@@ -212,7 +221,8 @@
       .zr-index li + li a, .zr-index li:nth-child(3) a { padding-left: 0; }
       .zr-card { padding: 18px; }
       .zr-modal { padding: 8px; }
-      .zr-modal-box { width: calc(100vw - 16px); padding: 10px; }
+      .zr-modal-box { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); padding: 10px; }
+      .zr-modal-img { max-width: calc(100vw - 36px); max-height: calc(100dvh - 92px); }
       .zr-modal-close { padding: 8px 10px; font-size: 10px; }
     }
 
@@ -294,7 +304,10 @@
             <div class="zr-build zr-lead-wrap zr-in-3">
               <p class="zr-lead">Software Engineering student at the Faculty of Computers and Artificial Intelligence, Assiut National University. Co-Founder of NOVA SONIC, Embedded Systems and Full-Stack/Mobile Developer, and Freelance Penetration Tester.</p>
             </div>
-            <a class="zr-link zr-in-4" href="#projects">Explore projects</a>
+            <div class="zr-actions zr-in-4">
+              <a class="zr-link" href="#projects">Explore projects</a>
+              <a class="zr-link zr-link-alt" href="https://www.linkedin.com/in/ziadmohamed74" target="_blank" rel="noreferrer">LinkedIn Profile</a>
+            </div>
           </div>
 
           <div class="zr-portrait zr-build zr-in-2">
@@ -349,7 +362,7 @@
               <span class="zr-tag">Embedded + AI</span>
             </div>
             <h3 class="zr-card-name">ECO NOVA</h3>
-            <p class="zr-card-sum">Automated medical waste classification and zero-contact fill-level monitoring system built with Raspberry Pi 5, Computer Vision, ultrasonic sensors, and a Flutter mobile app.</p>
+            <p class="zr-card-sum">End-to-end automated medical waste sorting and zero-contact fill-level telemetry system. Integrates edge computer vision inference on Raspberry Pi 5, conveyor actuation, ultrasonic capacity sensors, and real-time mobile monitoring via Flutter.</p>
             <p class="zr-award"><span>★</span> Finalist, Youth Leaders Foundation (YLF), Environment &amp; Green Tech track, 2026</p>
             <ul class="zr-chips">
               <li>Raspberry Pi 5</li>
@@ -366,7 +379,7 @@
               <span class="zr-tag">Hardware</span>
             </div>
             <h3 class="zr-card-name">Josoor <span lang="ar" dir="rtl">جسور</span></h3>
-            <p class="zr-card-sum">Smart glove translating sign language gestures into real-time text and speech to bridge communication gaps, powered by ESP32, flex sensors, and a Bluetooth mobile application.</p>
+            <p class="zr-card-sum">Assistive wearable smart glove engineered to translate sign language hand gestures into real-time text and synthesized speech. Built around an ESP32 microcontroller, multi-finger flex sensor arrays, and low-latency Bluetooth communication with a companion mobile app.</p>
             <ul class="zr-chips">
               <li>ESP32</li>
               <li>Flex sensors</li>
@@ -381,7 +394,7 @@
               <span class="zr-tag">Computer vision</span>
             </div>
             <h3 class="zr-card-name">Gesture-Controlled Virtual Mouse</h3>
-            <p class="zr-card-sum">Real-time computer vision application enabling touchless PC cursor control via webcam hand tracking, developed using Python, OpenCV, MediaPipe, and PyAutoGUI.</p>
+            <p class="zr-card-sum">Low-latency touchless human-computer interaction engine enabling full desktop cursor navigation, clicking, and scrolling through live webcam hand-landmark tracking using Python, OpenCV, MediaPipe, and PyAutoGUI.</p>
             <ul class="zr-chips">
               <li>Python</li>
               <li>OpenCV</li>
@@ -396,7 +409,7 @@
               <span class="zr-tag">Full-stack web</span>
             </div>
             <h3 class="zr-card-name">Full-Stack Food Ordering Platform</h3>
-            <p class="zr-card-sum">End-to-end online food ordering web application with a live administrative dashboard for a local restaurant, built with full-stack web technologies.</p>
+            <p class="zr-card-sum">Production web application built for a local restaurant, featuring a responsive customer ordering storefront synchronized with a real-time administrative dashboard for live order tracking, menu management, and status updates.</p>
             <ul class="zr-chips">
               <li>Full-stack web</li>
             </ul>
@@ -500,10 +513,13 @@
         <div class="zr-build zr-mail-wrap">
           <a class="zr-mail" href="mailto:ziadmohamed522007@gmail.com">ziadmohamed522007@gmail.com</a>
         </div>
-        <a class="zr-link zr-reveal" href="https://github.com/zozmohamed19" target="_blank" rel="noreferrer">GitHub / github.com/zozmohamed19</a>
+        <div class="zr-social-row zr-reveal">
+          <a class="zr-link" href="https://www.linkedin.com/in/ziadmohamed74" target="_blank" rel="noreferrer">LinkedIn / linkedin.com/in/ziadmohamed74</a>
+          <a class="zr-link" href="https://github.com/zozmohamed19" target="_blank" rel="noreferrer">GitHub / github.com/zozmohamed19</a>
+        </div>
       </section>
 
-      <footer class="zr-foot">From Ziad's own description, December 2026</footer>
+      <footer class="zr-foot">&copy; 2026 Ziad Mohamed &mdash; Engineered in Assiut, Egypt.</footer>
     </div>
   </div>
 
@@ -514,7 +530,7 @@
         <span class="zr-mono zr-modal-title" id="zr-modal-title">Certificate</span>
         <button type="button" class="zr-modal-close" id="zr-modal-close">Close [ESC]</button>
       </div>
-      <div class="zr-modal-scroll" tabindex="0">
+      <div class="zr-modal-frame" tabindex="0">
         <img class="zr-modal-img" id="zr-modal-img" src="" alt="Certificate Preview">
       </div>
     </div>
@@ -630,7 +646,7 @@
       const modalImg = document.getElementById('zr-modal-img');
       const modalTitle = document.getElementById('zr-modal-title');
       const closeBtn = document.getElementById('zr-modal-close');
-      const scrollBox = modal.querySelector('.zr-modal-scroll');
+      const frameBox = modal.querySelector('.zr-modal-frame');
       let lastTrigger = null;
 
       const openModal = (btn) => {
@@ -668,7 +684,7 @@
           return;
         }
         if (e.key === 'Tab') {
-          const focusables = [closeBtn, scrollBox];
+          const focusables = [closeBtn, frameBox];
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
           if (e.shiftKey) {
