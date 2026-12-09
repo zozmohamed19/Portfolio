@@ -17,7 +17,7 @@
     .zr a { color: inherit; text-decoration: none; }
     .zr ol, .zr ul { list-style: none; margin: 0; padding: 0; }
     .zr h1, .zr h2, .zr h3, .zr p { margin: 0; }
-    .zr-mono, .zr-micro, .zr-nav nav a, .zr-cta, .zr-tag, .zr-chips li, .zr-idx-tag, .zr-role-label, .zr-link, .zr-foot, .zr-pilot i, .zr-award {
+    .zr-mono, .zr-micro, .zr-nav nav a, .zr-cta, .zr-tag, .zr-chips li, .zr-idx-tag, .zr-role-label, .zr-link, .zr-foot, .zr-pilot i, .zr-award, .zr-modal-close {
       font-family: ui-monospace, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
     }
     .zr-micro { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(242,240,239,.6); }
@@ -52,7 +52,7 @@
       font-size: clamp(56px, 11vw, 120px); line-height: 1; letter-spacing: .01em; box-shadow: 0 0 60px rgba(224,38,47,.35);
     }
     .zr-lead { max-width: 52ch; font-size: 15px; color: rgba(242,240,239,.78); }
-    .zr-link { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--zr-red-2); padding: 6px 0; border-bottom: 1px solid rgba(255,59,69,.4); transition: letter-spacing .3s, color .2s; }
+    .zr-link { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--zr-red-2); padding: 6px 0; border-bottom: 1px solid rgba(255,59,69,.4); transition: letter-spacing .3s, color .2s; background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
     .zr-link::before { content: "> "; }
     .zr-link:hover { letter-spacing: .2em; color: #fff; }
 
@@ -114,6 +114,28 @@
     .zr-mail:hover { color: var(--zr-red-2); }
     .zr-foot { padding: 24px clamp(18px, 4vw, 48px) 36px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,240,239,.4); border-top: 1px solid var(--zr-line); margin: 30px clamp(18px, 4vw, 48px) 0; padding-left: 0; }
 
+    /* certificate modal */
+    .zr-modal {
+      position: fixed; inset: 0; z-index: 100; display: none; place-items: center;
+      padding: 20px; background: rgba(5,5,5,.88); backdrop-filter: blur(8px);
+    }
+    .zr-modal.is-open { display: grid; animation: zr-modal-in .25s ease-out both; }
+    .zr-modal-box {
+      position: relative; max-width: min(92vw, 860px); max-height: 90vh;
+      background: #0d0d0d; border: 1px solid rgba(255,59,69,.5);
+      padding: 14px; box-shadow: 0 24px 80px rgba(0,0,0,.85);
+      display: grid; gap: 12px;
+    }
+    .zr-modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .zr-modal-title { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,240,239,.85); }
+    .zr-modal-close {
+      background: var(--zr-red); color: #fff; border: 0; padding: 6px 12px;
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    }
+    .zr-modal-close:hover { background: var(--zr-red-2); }
+    .zr-modal-img { width: 100%; max-height: 75vh; object-fit: contain; display: block; background: #141414; }
+    @keyframes zr-modal-in { from { opacity: 0; } to { opacity: 1; } }
+
     /* motion */
     .zr-js .zr-reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
     .zr-js .zr-reveal.is-in { opacity: 1; transform: none; }
@@ -126,7 +148,6 @@
     @keyframes zr-stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.5); } to { opacity: 1; transform: rotate(-1.5deg) scale(1); } }
     @keyframes zr-pulse { 0%, 100% { -webkit-text-stroke-color: rgba(224,38,47,.4); } 50% { -webkit-text-stroke-color: rgba(255,59,69,.8); } }
     @keyframes zr-scan { from { top: -2%; } to { top: 100%; } }
-    @keyframes zr-roam { 0% { transform: translate(0,0); } 25% { transform: translate(60px,-30px); } 50% { transform: translate(-20px,50px); } 75% { transform: translate(-70px,-10px); } 100% { transform: translate(0,0); } }
     @media (prefers-reduced-motion: reduce) {
       .zr *, .zr { animation: none !important; transition: none !important; }
       .zr-js .zr-reveal { opacity: 1; transform: none; }
@@ -387,35 +408,36 @@
           <li class="zr-card zr-build">
             <div class="zr-card-top">
               <span class="zr-card-n">01.</span>
-              <span class="zr-tag">Cybersecurity &amp; Tech / 2026</span>
+              <span class="zr-tag">NTI Cyber Academy / 2026</span>
             </div>
-            <h3 class="zr-card-name">National Telecommunication Institute (NTI)</h3>
-            <p class="zr-card-sum">Completed an intensive 120-hour summer training track in Cybersecurity, Python, and Graphic Design in Assiut, earning a verified certification in Penetration Testing &amp; Application Security.</p>
-            <p class="zr-award"><span>★</span> Certified in Penetration Testing &amp; Application Security — NTI Cyber Academy (Sep 2026)</p>
+            <h3 class="zr-card-name">Penetration Testing &amp; Application Security</h3>
+            <p class="zr-card-sum">Completed the Undergraduate Cybersecurity Academy track (60 Technical Hours + 12 Freelance Hours) at the National Telecommunication Institute (NTI), supported by MCIT, EG-CERT, and NTRA with technology partners Fortinet and Cisco.</p>
+            <p class="zr-award"><span>★</span> National Telecommunication Institute (NTI) — 72 Total Hours (2026)</p>
             <ul class="zr-chips">
               <li>Penetration Testing</li>
               <li>Application Security</li>
-              <li>Python</li>
-              <li>Graphic Design</li>
-              <li>120 Hours</li>
+              <li>EG-CERT &amp; NTRA</li>
+              <li>Fortinet &amp; Cisco</li>
+              <li>72 Hours</li>
             </ul>
+            <button type="button" class="zr-link" data-cert-src="nti.jpg" data-cert-title="NTI — Penetration Testing &amp; Application Security (2026)">View Certificate</button>
           </li>
 
           <li class="zr-card zr-build">
             <div class="zr-card-top">
               <span class="zr-card-n">02.</span>
-              <span class="zr-tag">Algorithms &amp; Logic / 2026</span>
+              <span class="zr-tag">Microsoft &amp; CARE Egypt / 2023</span>
             </div>
-            <h3 class="zr-card-name">Problem Solving Certification</h3>
-            <p class="zr-card-sum">Earned a verified Problem Solving certification from Microsoft alongside active competitive programming training on Codeforces and the ICPC Assiut National University Community.</p>
-            <p class="zr-award"><span>★</span> Certified in Problem Solving — Microsoft (Oct 2026)</p>
+            <h3 class="zr-card-name">Problem Solving Training</h3>
+            <p class="zr-card-sum">Completed the Problem Solving training program under the Tawar w Ghayar initiative, jointly organized by Microsoft Egypt, CARE Egypt, and the Ministry of Education and Technical Education (Aug 20 – Aug 24, 2023).</p>
+            <p class="zr-award"><span>★</span> Microsoft, CARE Egypt &amp; Ministry of Education (Aug 2023)</p>
             <ul class="zr-chips">
               <li>Problem Solving</li>
+              <li>Logical Thinking</li>
               <li>Algorithms</li>
-              <li>Data Structures</li>
-              <li>C++</li>
-              <li>Competitive Programming</li>
+              <li>Tawar w Ghayar</li>
             </ul>
+            <button type="button" class="zr-link" data-cert-src="problem-solving.jpg" data-cert-title="Microsoft &amp; CARE Egypt — Problem Solving Training (2023)">View Certificate</button>
           </li>
         </ol>
       </section>
@@ -430,6 +452,17 @@
       </section>
 
       <footer class="zr-foot">From Ziad's own description, December 2026</footer>
+    </div>
+  </div>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="zr-modal" id="zr-cert-modal" role="dialog" aria-modal="true" aria-labelledby="zr-modal-title">
+    <div class="zr-modal-box">
+      <div class="zr-modal-top">
+        <span class="zr-mono zr-modal-title" id="zr-modal-title">Certificate</span>
+        <button type="button" class="zr-modal-close" id="zr-modal-close">Close [ESC]</button>
+      </div>
+      <img class="zr-modal-img" id="zr-modal-img" src="" alt="Certificate Preview">
     </div>
   </div>
 
@@ -535,6 +568,27 @@
         el.style.setProperty('--zr-mx', String(e.clientX / innerWidth - .5));
         el.style.setProperty('--zr-my', String(e.clientY / innerHeight - .5));
       });
+
+      /* Certificate modal logic */
+      const modal = document.getElementById('zr-cert-modal');
+      const modalImg = document.getElementById('zr-modal-img');
+      const modalTitle = document.getElementById('zr-modal-title');
+      const closeModal = () => {
+        modal.classList.remove('is-open');
+        modalImg.src = '';
+      };
+
+      document.querySelectorAll('[data-cert-src]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalImg.src = btn.dataset.certSrc;
+          modalTitle.textContent = btn.dataset.certTitle || 'Certificate';
+          modal.classList.add('is-open');
+        });
+      });
+
+      document.getElementById('zr-modal-close').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
     })();
   </script>
 </body>
